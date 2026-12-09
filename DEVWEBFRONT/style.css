@@ -1,0 +1,200 @@
+:root {
+  --fond: #140f24;
+  --fond-clair: #1f1738;
+  --violet: #8b3dff;
+  --violet-clair: #a259ff;
+  --orange: #ff9f1c;
+  --jaune: #ffc300;
+  --texte: #e9e4f7;
+}
+/* ===== 2. RESET (on enlève les marges par défaut) ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+/* ===== 3. BODY (fond + police) ===== */
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--fond);
+  color: var(--texte);
+  line-height: 1.6;
+}
+
+
+/* ===== 4. HEADER ===== */
+header {
+  background:#8b3dff;
+  color: white;
+  padding: 24px 40px;
+  border-bottom: 4px solid var(--orange);
+}
+
+
+header h1 {
+  font-size: 3rem;
+  color: white;
+}
+
+
+nav ul {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 24px;
+  margin-top: 10px;
+  list-style: none;
+}
+
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+
+nav a:hover {
+  color: var(--jaune);
+}
+
+
+/* ===== 6. MAIN (zone centrale) ===== */
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+
+main h2 {
+  font-size: 1.8rem;
+  color: var(--jaune);
+  margin-bottom: 16px;
+}
+
+
+main p {
+  max-width: 70ch;
+  margin-bottom: 24px;
+}
+
+
+
+
+main img {
+  display: block;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 8px solid #a259ff;
+  margin-bottom: 24px;
+}
+
+
+
+
+main > a {
+  display: inline-block;
+  padding: 12px 28px;
+  margin-bottom: 48px;
+  background: #ff9f1c;
+  color:jaune ;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 30px;
+}
+
+
+main > a:hover {
+  filter: brightness(1.1);
+}
+main > div {
+  background-color: var(--fond-clair);
+  border: 2px solid var(--violet);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+
+article {
+  background-color: var(--fond);
+  border-left: 4px solid var(--orange);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+
+article h3 {
+  color: #ffc300;
+  margin-bottom: 8px;
+}
+
+
+article p {
+  margin-bottom: 0;
+}
+
+
+/* ===== 10. FOOTER ===== */
+footer {
+  text-align: center;
+  padding: 20px;
+  border-top: 1px solid var(--violet);
+  color: #a99fc7;
+}
+
+
+footer p {
+  margin: 0;
+}
+
+
+/* ===== 11. TABLEAU (pour projets.html) ===== */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--fond-clair);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+
+th {
+  background: #fda634;
+  color: var(--fond);
+  text-align: left;
+  padding: 14px 18px;
+}
+
+
+td {
+  padding: 12px 18px;
+
+
+}
+
+
+tbody tr:hover {
+  background-color: rgba(139, 61, 255, 0.25);
+}
+
+
+
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 2.2rem;
+  }
+  main img {
+    width: 160px;
+    height: 160px;
+  }
+}
