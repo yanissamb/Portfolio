@@ -1,0 +1,240 @@
+/* 1. VARIABLES */
+:root {
+  --principale: #6c5ce7;
+  --principale-fonce: #5545d6;
+  --accent: #00b894;
+  --nuit: #2d2a55;
+  --espace: 1.25rem;
+  --rayon: 16px;
+}
+
+/* 2. PAGE */
+/* On utilise les variables officielles de Bootstrap pour les couleurs */
+body {
+  --bs-body-bg: #f5f6fb;
+  --bs-body-color: #2d3436;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+main {
+  animation: apparition 0.6s ease;
+}
+
+@keyframes apparition {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/*  3. NAVBAR  */
+.navbar {
+  background: linear-gradient(90deg, var(--nuit), var(--principale)) !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+.navbar-brand {
+  letter-spacing: 1px;
+}
+
+.navbar .nav-link {
+  position: relative;
+  transition: color 0.2s;
+}
+
+.navbar .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  bottom: 2px;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.25s;
+}
+
+.navbar .nav-link:hover::after,
+.navbar .nav-link.active::after {
+  width: calc(100% - 1rem);
+}
+
+/*  4. ACCUEIL */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem 0 3rem;
+}
+
+.hero-texte {
+  flex: 1 1 320px;
+}
+
+.hero-photo {
+  flex: 0 1 260px;
+  text-align: center;
+}
+
+.hero-photo img {
+  border: 6px solid var(--principale);
+  box-shadow: 0 10px 30px rgba(108, 92, 231, 0.4);
+  transition: transform 0.4s;
+}
+
+.hero-photo img:hover {
+  transform: scale(1.05) rotate(2deg);
+}
+
+/*  5. TITRES  */
+.titre-section {
+  position: relative;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.titre-section::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 60px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--accent);
+}
+
+/* 6. CARTES  */
+.card {
+  --bs-card-border-width: 0;
+  --bs-card-border-radius: var(--rayon);
+  --bs-card-inner-border-radius: var(--rayon);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(108, 92, 231, 0.3);
+}
+
+.card-body {
+  padding: var(--espace);
+}
+
+.card-img-top {
+  height: 160px;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.card:hover .card-img-top {
+  transform: scale(1.08);
+}
+
+/*  7. BADGES TECHNOLOGIES  */
+.badge-tech {
+  display: inline-block;
+  margin: 0 0.25rem 0.25rem 0;
+  padding: 0.3rem 0.75rem;
+  border-radius: 20px;
+  background: var(--principale);
+  color: white;
+  font-size: 0.8rem;
+  transition: background 0.2s;
+}
+
+.badge-tech:hover {
+  background: var(--accent);
+}
+
+/*  8. BOUTONS */
+.btn-primary {
+  --bs-btn-bg: var(--principale);
+  --bs-btn-border-color: var(--principale);
+  --bs-btn-hover-bg: var(--principale-fonce);
+  --bs-btn-hover-border-color: var(--principale-fonce);
+  --bs-btn-active-bg: var(--principale-fonce);
+  --bs-btn-active-border-color: var(--principale-fonce);
+  --bs-btn-border-radius: 50px;
+  box-shadow: 0 4px 12px rgba(108, 92, 231, 0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(108, 92, 231, 0.5);
+}
+
+/*  9. FORMULAIRE ET LISTE  */
+.form-control {
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+}
+
+.form-control:focus {
+  border-color: var(--principale);
+  box-shadow: 0 0 0 0.25rem rgba(108, 92, 231, 0.25);
+}
+
+.list-group-item {
+  transition: transform 0.2s;
+}
+
+.list-group-item:hover {
+  transform: translateX(6px);
+}
+
+/* 10. FOOTER  */
+footer {
+  margin-top: auto;
+  background: var(--nuit);
+  color: #b2b5d6;
+}
+
+/* 11. MODE SOMBRE */
+body.mode-sombre {
+  --bs-body-bg: #14151f;
+  --bs-body-color: #ecf0f1;
+  --bs-card-bg: #1f2130;
+}
+
+body.mode-sombre .card,
+body.mode-sombre .form-control,
+body.mode-sombre .list-group-item {
+  background-color: #1f2130;
+  color: #ecf0f1;
+  border-color: #33364d;
+}
+
+/*  12. RESPONSIVE */
+@media (max-width: 768px) {
+  .hero {
+    padding-top: 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  h1 {
+    font-size: 1.8rem;
+  }
+  .hero {
+    text-align: center;
+    justify-content: center;
+  }
+  .card-body {
+    padding: 0.9rem;
+  }
+  .card-img-top {
+    height: 130px;
+  }
+}
